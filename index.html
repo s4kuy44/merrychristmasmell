@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css"> <!-- Link to the external CSS file -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body>
+    <canvas class="confetti" id="confettiCanvas"></canvas>
+    <div class="snowfall" id="snowfall" aria-hidden="true"></div>
+    <div id="fireworksContainer"></div>
+    <div class="christmas-lights" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+    <img src="christmas-tree.png" alt="" class="corner-tree corner-tree-left" aria-hidden="true">
+    <img src="christmas-tree.png" alt="" class="corner-tree corner-tree-right" aria-hidden="true">
+    <div class="envelope" onclick="openEnvelope()">
+        <div class="flap"></div>
+        <div class="body">
+            <div>💖</div>
+            <div>press uwu</div>
+        </div>
+    </div>
+    <div class="card">
+        <div class="tabs">
+            <div class="tab active" onclick="showTab('card')">Card</div>
+            <div class="tab" onclick="showTab('cake')">Cake</div>
+            <div class="tab" onclick="showTab('message')">Message</div>
+        </div>
+        <div class="music-player">
+            <div class="music-heading">
+                <p class="music-title">Anyone else</p>
+            </div>
+            <audio id="birthdayMusic" src="birthday-song.mp3" preload="metadata"></audio>
+            <div class="music-controls">
+                <button class="music-toggle" id="musicToggle" type="button" aria-label="Play music">
+                    <span id="musicToggleIcon" aria-hidden="true">▶</span>
+                </button>
+                <div class="music-timeline">
+                    <input id="musicProgress" class="music-progress" type="range" min="0" max="0" value="0" step="0.1" aria-label="Seek through music" disabled>
+                    <div class="music-times">
+                        <span id="musicCurrentTime">0:00</span>
+                        <span id="musicDuration">0:00</span>
+                    </div>
+                </div>
+            </div>
+            <p class="music-status" id="musicStatus" aria-live="polite">Music will start when you open the letter.</p>
+        </div>
+        <div id="card" class="tab-content active">
+            <h1> Happy Birthdayyy and merry christmas uwu </h1>
+            <p class="message" id="birthdayMessage">happy birthday and merry christmas mel!!</p>
+            <img src="my-melody.gif" alt="My Melody" class="my-melody">
+            <img src="snorlax.gif" alt="Snorlax" class="snorlax">
+            <img src="psyduck.gif" alt="Psyduck" class="psyduck">
+        </div>
+        <div id="cake" class="tab-content">
+            <div class="cake">
+                <div class="cake-layer">
+                    <div class="candle"><span class="wick"></span><span class="flame"></span><span class="smoke"></span></div>
+                    <div class="candle"><span class="wick"></span><span class="flame"></span><span class="smoke"></span></div>
+                    <div class="candle"><span class="wick"></span><span class="flame"></span><span class="smoke"></span></div>
+                    <div class="candle"><span class="wick"></span><span class="flame"></span><span class="smoke"></span></div>
+                    <span class="strawberry" aria-hidden="true"></span>
+                    <span class="strawberry" aria-hidden="true"></span>
+                    <span class="strawberry" aria-hidden="true"></span>
+                </div>
+                <div class="cake-layer"></div>
+            </div>
+            <p class="cake-status" id="cakeStatus" aria-live="polite">Allow microphone access, then blow toward it to put out the candles.</p>
+            <p class="wish-message" id="wishMessage" aria-live="polite" hidden>Make a wish!</p>
+        </div>
+        <div id="message" class="tab-content">
+            <div class="personal-message">
+                <h2>just a smol message for you uwu</h2>
+                <p>Merry christmas mellll! really glad we met, thanks for making me smile :3, just know that ima be here for u uwu
+                </p>
+            </div>
+            <button class="gift-box" id="christmasGift" type="button" aria-expanded="false" aria-controls="christmasGiftReveal" aria-label="Open your Christmas gift">
+                <span class="gift-lid" aria-hidden="true"><span class="gift-bow"></span></span>
+                <span class="gift-base" aria-hidden="true"><span class="gift-ribbon"></span></span>
+                <span class="gift-prompt" id="christmasGiftPrompt">Tap to open!</span>
+            </button>
+            <div class="gift-reveal" id="christmasGiftReveal" hidden>
+                <h3>Your Christmas card!</h3>
+                <img src="untitled-artwork.jpg" alt="Christmas birthday artwork with Snorlax and Christmas trees" class="birthday-artwork">
+            </div>
+        </div>
+    </div>
+    <script src="scripts.js"></script> <!-- Link to the external JavaScript file -->
+</body>
+</html>
